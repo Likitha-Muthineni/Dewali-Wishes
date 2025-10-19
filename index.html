@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Diwali 2025 ✨ | Ignite the Light</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ffeb3b, #ff4081, #00e5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px #ffb30088;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 1s;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .diya {
+      position: relative;
+      width: 130px;
+      height: 65px;
+      background: linear-gradient(to bottom, #ff9800, #e65100);
+      border-radius: 50% 50% 10% 10%;
+      box-shadow: 0 0 40px 10px #ff6f00aa;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      margin-top: 40px;
+    }
+
+    .diya:hover {
+      transform: scale(1.05);
+    }
+
+    .flame {
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 35px;
+      height: 55px;
+      background: radial-gradient(circle at 50% 90%, #fff176, #ff9800 70%, transparent 80%);
+      border-radius: 50%;
+      animation: flicker 0.15s infinite alternate;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.1); }
+    }
+
+    #tapText {
+      font-size: 1.3rem;
+      color: #aaa;
+      margin-top: 20px;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    #message {
+      margin-top: 2.5rem;
+      font-size: 1.4rem;
+      color: #ffeb3b;
+      text-shadow: 0 0 15px #ffb300;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .credit {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ Happy Diwali 2025 ✨</h1>
+
+  <div class="diya" id="diya">
+    <div class="flame" id="flame"></div>
+  </div>
+
+  <div id="tapText">🪔 Tap the Diya to Light Up the Festival 🪔</div>
+
+  <div id="message">May your ideas shine brighter than fireworks 💡🔥</div>
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="credit">Built with ❤️ using HTML, CSS & JS | #CreativeCoding #Diwali2025</div>
+
+  <script>
+    const diya = document.getElementById('diya');
+    const flame = document.getElementById('flame');
+    const message = document.getElementById('message');
+    const tapText = document.getElementById('tapText');
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+
+    let lit = false;
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createFirework(x, y) {
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = Math.random() * 5 + 2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: `hsl(${Math.random()*360},100%,60%)`
+        });
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      particles.forEach((p,i)=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.01;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fill();
+        if(p.alpha<=0) particles.splice(i,1);
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    diya.addEventListener('click', ()=>{
+      if (lit) return;
+      lit = true;
+      flame.style.opacity = 1;
+      message.style.opacity = 1;
+      tapText.textContent = "🎆 Celebrate with Light & Joy! 🎆";
+      tapText.style.color = "#ffb300";
+      tapText.style.animation = "fadeUp 1.2s ease";
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          createFirework(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+        }, i * 400);
+      }
+    });
+  </script>
+
+</body>
+</html>
